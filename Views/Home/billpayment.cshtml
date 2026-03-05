@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta name="google" content="notranslate">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="~/js/manifest.json">
+    <title>Order Payment</title>
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/pageorder")
+
+    <style>
+
+
+        .payment-box {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .UNFocus {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-box ">
+
+
+        <div class="text-center mb-4">
+            <h3><i class="bi bi-bag-check"></i> Order Total</h3>
+        </div>
+        <form name="frmPayment" id="frmPayment" method="post" action="https://pay.e-ghl.com/IPGSG/Payment.aspx">
+            <div class="mb-3">
+                <input type="hidden" name="TransactionType" value="SALE">
+                <input type="hidden" name="PymtMethod" value="ANY">
+                <input type="hidden" id="ServiceID" name="ServiceID" value="">
+                <input type="hidden" id="PaymentID" name="PaymentID" value="">
+                <input type="hidden" id="OrderNumber" name="OrderNumber" value="">
+                <input type="hidden" id="PaymentDesc" name="PaymentDesc" value="">
+                <input type="hidden" id="MerchantName" name="MerchantName" value="">
+                <input type="hidden" id="MerchantReturnURL" name="MerchantReturnURL" value="">
+                <input type="hidden" id="MerchantCallbackURL" name="MerchantCallbackURL" value="">
+                <input type="hidden" id="CurrencyCode" name="CurrencyCode" value="">
+                <input type="hidden" id="CustIP" name="CustIP" value="">
+                <input type="hidden" id="CustName" name="CustName" value="">
+                <input type="hidden" id="CustEmail" name="CustEmail" value="">
+                <input type="hidden" id="CustPhone" name="CustPhone" value="">
+                <input type="hidden" id="Amount" name="Amount" value="">
+                <input type="hidden" id="HashValue" name="HashValue" value="">
+                <input type="hidden" id="MerchantTermsURL" name="MerchantTermsURL" value="">
+                <input type="hidden" id="LanguageCode" name="LanguageCode" value="">
+                <input type="hidden" id="PageTimeout" name="PageTimeout" value="">
+                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-primary" id="_table"></span>
+
+                </h4>
+                <div class="scrollable-modaldetailbill">
+                    <mat-dialog-content>
+                        <table id="tblOrderSummarybody" class="table table-borderless">
+                        </table>
+                    </mat-dialog-content>
+
+
+                    <hr>
+                    <p class="d-flex justify-content-between"><strong>Subtotal</strong><span id="SubTotal"></span></p>
+                    <p class="d-flex justify-content-between"><strong> <span id="pcharge"></span></strong><span id="Servicecharge"></span></p>
+                    <p class="d-flex justify-content-between"><strong> <span id="pdis"></span></strong><span id="pdisbath"></span></p>
+                    <p class="d-flex justify-content-between"><strong>Discount</strong><span id="BDiscount"></span></p>
+                    <div id="discount_detail">
+
+                    </div>
+                    <p class="d-flex justify-content-between"><strong>Total Discount</strong><span id="TotalDiscount"></span></p>
+                    <hr>
+                    <p class="d-flex justify-content-between"><strong>Rounding</strong><span id="rounding"></span></p>
+                    <p class="d-flex justify-content-between"><strong>Before VAT</strong><span id="BeforeVAT"></span></p>
+                    <p class="d-flex justify-content-between"><strong> <span id="pvat"></span></strong><span id="vat"></span></p>
+
+                </div>
+            </div>
+        </form>
+        <div class="row flex-nowrap mb-3">
+            <div class="col-6 text-start">
+                <strong>Total</strong>
+
+
+            </div>
+            <div class="col-6 text-end">
+
+                <span class="fw-bold text-danger text-end">&#3647;</span>
+                <span class="fw-bold text-danger" id="AmountNet"></span>
+
+            </div>
+        </div>
+        <div class="row flex-nowrap">
+
+            <div class="col ">
+                <div class="d-grid gap-2">
+                    <a id="btnbillcancel" href="@Url.Action("Order","Home")" class="btn btn-secondary" type="button">ยกเลิก</a>
+
+                </div>
+            </div>
+            @*ชำระเงิน*@
+
+
+            <div class="col ">
+                <div class="d-grid gap-2" id="divbtnbill">
+                    <button id="btnbillsenorder" class="btn btn-success" stylex="display:none"
+                            onclick="req_pay('qr')"
+                            data-bs-toggle="modal" data-bs-target="#exampleModal">
+                        qr
+                    </button>
+
+                </div>
+            </div>
+            <div class="col ">
+                <div class="d-grid gap-2" id="divbtnbill_credit">
+                    <button id="btnbillsenorder_credit" style="display:none"
+                            onclick="req_pay('qr')"
+                            class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                        credit
+                    </button>
+
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="row" id="obj_allow_payment">
+            <strong class="fw-bold text-danger" id="Qcbill_text"></strong>
+        </div>
+
+
+        <div class="modal" tabindex="-1" id="exampleModal" data-bs-backdrop="static" data-bs-keyboard="false">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="text-danger">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-exclamation-circle" viewBox="0 0 16 16">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z" />
+                            </svg>
+                        </h5>
+                        <h5 class="modal-title p-2" id="alert_titel"></h5>
+
+                    </div>
+                    <div class="modal-body">
+                        <p id="alert_bodyH"></p>
+                        <p class="text-danger" id="alert_bodyD"></p>
+                    </div>
+
+                    <div id="pay_type"></div>
+
+                    <div style="text-align:center; display: flex; justify-content: center; margin-top: 15px; margin-bottom: 15px; flex-direction: column; align-items: center;">
+                        <div id="qrcode" style="width:200px;height:200px; margin:auto;"></div>
+
+                        <button id="btnCheckStatus" type="button" class="btn btn-success mt-3" style="width: 200px; border-radius: 8px;" onclick="checkPaymentStatus()">
+                            Check
+                        </button>
+
+                    </div>
+
+
+
+
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal" id="btn_alert_cancel"></button>
+                        <button type="button" class="btn btn-success " onclick="bill('qr')" xdata-bs-dismiss="modal" id="btn_alert_Allow_thaiqr"></button>
+                        <button type="button" class="btn btn-success " onclick="bill('credit')" xdata-bs-dismiss="modal" id="btn_alert_Allow_qrcredir"></button>
+                    </div>
+
+                    <button type="button" class="btn btn-success"
+                            onclick="close_bill('xxx')"
+                            data-bs-dismiss="modal" id="btn_close_bill">
+                        close_bill
+                    </button>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script type="text/javascript">
+        var script = document.createElement('script');
+        script.onload = function () {
+        };
+        script.src = window.location.origin + '/js/billtotal.js?r=' + Math.random();
+        document.head.appendChild(script);
+    </script>
+    @Scripts.Render("~/translate")
+
+</body>
+
+
+</html>

@@ -1,0 +1,1 @@
+update T_ServiceCustomer set CustomerID = '{CustomerID}' where SCstatus	='0' and Tablecode='{Tablecode}'

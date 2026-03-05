@@ -1,0 +1,9 @@
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "TenantId": "5f0361cd-3dee-40f7-8f86-6721572c51e5",
+    "ClientId": "50389fca-29fb-4809-bfc5-d3d11a9c0d77", 
+    "RedirectUri": "https://localhost:44375/Login/getMicrosoftuserdata/",
+    "ClientSecret": ""
+  }
+}

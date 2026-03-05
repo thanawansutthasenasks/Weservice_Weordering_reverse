@@ -1,0 +1,1 @@
+SELECT  [description]  FROM [dbo].[Tax_List_of_documents_to_be_issued] where [id] = '%{remark}%'

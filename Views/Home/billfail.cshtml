@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta name="google" content="notranslate">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="~/js/manifest.json">
+    <title></title>
+    @Styles.Render("~/Content/css")
+    <title>ชำระเงินไม่สำเร็จ</title>
+    <style>
+        body {
+            background-color: #f1b6bb;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #fb0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container d-flex flex-column justify-content-center align-items-center vh-100 text-center">
+        <div class="bg-white p-5 rounded shadow-sm">
+            <div class="mb-4">
+                <i class="bi bi-check-circle-fill success-icon"></i>
+            </div>
+            <h1 id="f_H" class="mb-3 text-danger">ชำระเงินไม่สำเร็จ</h1>
+            <p id="f_B" class="mb-4">กรุณาลองใหม่อีกครั้ง</p>
+            <button id="f_BTN" class="btn btn-danger">กลับสู่หน้าหลัก</button>
+        </div>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @*<script src="~/js/billfail.js"></script>*@
+    <script type="text/javascript">
+        var script = document.createElement('script');
+        script.onload = function () {
+        };
+        script.src = window.location.origin +'/js/billfail.js?r=' + Math.random();
+        document.head.appendChild(script);
+    </script>
+    @Scripts.Render("~/translate")
+</body>
+
+
+</html>
+

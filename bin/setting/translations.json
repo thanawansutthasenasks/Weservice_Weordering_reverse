@@ -1,0 +1,203 @@
+{
+  "Home": {
+    "Order": {
+      "EN": {
+        "senorder": "Submit Order",
+        "historystaticBackdropLabel": "Food Order History",
+        "CartstaticBackdropLabel": "Your Cart",
+        "modalsendorder": "Submit Order",
+        "btnsendorder": "Submit Order",
+        "billpayment": "Bill Summary",
+        "OrderSummaryLabel": "Order Summary",
+        "_list": "items",
+        "alert_titel": "warning",
+        "btn_alert_cancel": "OK",
+        "alertmaxorderH": "The maximum number of items you can order is",
+        "alertmaxorderD": "Please send your cart items.",
+        "alertmaxRowH": "Cart limit: ",
+        "alertmaxRowD": "Please send your cart items.",
+        "alert_titelPrice": "warning",
+        "alert_bodyHPrice": "You have selected a priced menu item.",
+        "alert_bodyDPrice": "Please note: Selecting this item will incur an additional charge. Do you wish to continue?",
+        "btn_alert_cancelPrice": "Cancel",
+        "btn_alert_submitPrice": "Confirm"
+      },
+      "TH": {
+        "senorder": "ส่งรายการ",
+        "historystaticBackdropLabel": "ประวัติการสั่งอาหาร",
+        "CartstaticBackdropLabel": "รายการอาหาร",
+        "modalsendorder": "ส่งรายการ",
+        "btnsendorder": "ส่งรายการ",
+        "billpayment": "ยืนยันชำระเงิน",
+        "OrderSummaryLabel": "แจ้งราคาอาหาร",
+        "_list": "รายการ",
+        "alert_titel": "แจ้งเตือน",
+        "btn_alert_cancel": "ตกลง",
+        "alertmaxorderH": "ท่านสามารถ สั่งอาหาร ได้สูงสุด",
+        "alertmaxorderD": "กรุณา ส่งรายการใน ตะกร้า",
+        "alertmaxRowH": "ในตะกร้าสามารถมีอาหารได้ สูงสุด",
+        "alertmaxRowD": "กรุณา ส่งรายการใน ตะกร้า",
+        "alert_titelPrice": "แจ้งเตือน",
+        "alert_bodyHPrice": "ท่านสั่งอาหาร ที่มีราคา",
+        "alert_bodyDPrice": "โปรดทราบ : การสั่งอาหารที่ที่มีราคา ทำให้มีค่าใช้จ่ายเพื่มเติม ท่านต้องการทำรายการต่อหรือไม่",
+        "btn_alert_cancelPrice": "ยกเลิก",
+        "btn_alert_submitPrice": "ตกลง"
+      }
+    },
+    "bill": {
+      "EN": {
+        "billpayment": "Bill Summary"
+      },
+      "TH": {
+        "billpayment": "ยืนยันชำระเงิน"
+      }
+    },
+    "billsuccess": {
+      "EN": {
+        "s_H": "Payment Successful",
+        "s_B": "Thank you for dining with us!",
+        "s_etax": "Scan to request an invoice",
+        "btn_etax": "request an invoice",
+        "btn_porjai": "Take Our Satisfaction Survey",
+        "s_member_type": "Membership Type",
+        "s_member_code": "Membership Code",
+        "s_customer_info": "Customer Information",
+        "s_point_earn": "Points Earned",
+        "s_point_balance": "Points Balance",
+        "s_point_expired": "Points Expiry Date",
+        "save_receipt": " Save Receipt"
+      },
+      "TH": {
+        "s_H": "ชำระเงินสำเร็จ",
+        "s_B": "ขอบคุณที่ใช้บริการค่ะ",
+        "s_etax": "แสกนเพื่อขอออกใบกำกับภาษี",
+        "btn_etax": "ขอออกใบกำกับภาษี",
+        "btn_porjai": "ตอบแบบสอบถามความพึงพอใจ",
+        "s_member_type": "ประเภทสมาชิก",
+        "s_member_code": "รหัสสมาชิก",
+        "s_customer_info": "ชื่อสมาชิก",
+        "s_point_earn": "คะแนนที่ได้วันนี้",
+        "s_point_balance": "คะแนนสะสม",
+        "s_point_expired": "คะแนนวันหมดอายุ",
+        "save_receipt": " บันทึกใบเสร็จ"
+      }
+    },
+    "billfail": {
+      "EN": {
+        "f_H": "Payment Failed",
+        "f_B": "Please try again.",
+        "f_BTN": "Back to Home Page"
+      },
+      "TH": {
+        "f_H": "ชำระเงินไม่สำเร็จ",
+        "f_B": "กรุณาลองใหม่อีกครั้ง",
+        "f_BTN": "กลับสู่หน้าหลัก"
+      }
+    },
+    "billpayment": {
+      "EN": {
+        "btnbillcancel": "Back",
+        "btnbillsenorder": "Proceed to Payment",
+        "Qcbill_text": "Please proceed to the cashier to make your payment.",
+        "alert_titel": "Confirm and Proceed to Payment",
+        "alert_bodyH": "Do you want to confirm this order and proceed to the payment page?",
+        "alert_bodyD": "Please note: Once confirmed, your order will be locked and you will not be able to make any changes.",
+        "btn_alert_cancel": "Cancel",
+        "btn_alert_Allow": "Confirm",
+		"btn_alert_Allow_thaiqr": "Thai QR Code",
+		"btn_alert_Allow_qrcredir": "QR Credit Card"
+      },
+      "TH": {
+        "btnbillcancel": "ย้อนกลับ",
+        "btnbillsenorder": "ชำระเงิน",
+        "Qcbill_text": "กรุณาติดต่อ ที่เครื่อง แคชเชียร์เพื่อชำระเงิน",
+        "alert_titel": "ยืนยันและดำเนินการชำระเงิน",
+        "alert_bodyH": "คุณต้องการยืนยันคำสั่งซื้อนี้และไปยังหน้าชำระเงินใช่หรือไม่?",
+        "alert_bodyD": "โปรดทราบ : รายการสั่งซื้อจะถูกล็อคและไม่สามารถแก้ไขได้หลังจากนี้",
+        "btn_alert_cancel": "ยกเลิก",
+        "btn_alert_Allow": "ยืนยัน",
+		"btn_alert_Allow_thaiqr": "Thai QR Code",
+		"btn_alert_Allow_qrcredir": "QR Credit Card"
+      }
+    },
+    "Landed": {
+      "EN": {},
+      "TH": {}
+    }
+  },
+  "/": {
+    "EN": {
+      "btn_ContinueasGuest": "Continue as Guest"
+    },
+    "TH": {
+      "btn_ContinueasGuest": "ดำเนินการต่อ"
+    }
+  },
+  "Error": {
+    "/": {
+      "EN": {
+        "f_H": "Unable to proceed.",
+        "f_B": "because the table is closed"
+
+      },
+      "TH": {
+        "f_H": "ไม่สามารถดำเนินการได้",
+        "f_B": "เนื่องจากโต๊ะถูก ปิด"
+      }
+    },
+    "Tablelock": {
+      "EN": {
+        "f_H": "Unable to proceed.",
+        "f_B": "because the table is locked or payment has already been made"
+      },
+      "TH": {
+        "f_H": "ไม่สามารถดำเนินการได้",
+        "f_B": "เนื่องจากโต๊ะถูก ล็อค หรือ มีการชำระเงินไปแล้ว"
+      }
+    }
+  },
+  "Service": {
+    "billback": {
+      "EN": {
+        "s_H": "Payment Successful",
+        "s_B": "Thank you for dining with us!",
+        "s_etax": "Scan to request an invoice",
+        "btn_etax": "request an invoice",
+        "btn_porjai": "Take Our Satisfaction Survey",
+        "s_member_type": "Membership Type",
+        "s_member_code": "Membership Code",
+        "s_customer_info": "Customer Information",
+        "s_point_earn": "Points Earned",
+        "s_point_balance": "Points Balance",
+        "s_point_expired": "Points Expiry Date",
+        "alert_titel": "Send Receipt to Email",
+        "lbl_herder": "your email address",
+        "btn_alert_cancel": "Cancel",
+        "btn_alert_Allow": "Send mail",
+        "mail_empty": "please enter your email address",
+        "mail_success": "Email sent successfully",
+        "mail_fail": "Failed to sent email. Kindly check the information and try again"
+      },
+      "TH": {
+        "s_H": "ชำระเงินสำเร็จ",
+        "s_B": "ขอบคุณที่ใช้บริการค่ะ",
+        "s_etax": "แสกนเพื่อขอออกใบกำกับภาษี",
+        "btn_etax": "ขอออกใบกำกับภาษี",
+        "btn_porjai": "ตอบแบบสอบถามความพึงพอใจ",
+        "s_member_type": "ประเภทสมาชิก",
+        "s_member_code": "รหัสสมาชิก",
+        "s_customer_info": "ชื่อสมาชิก",
+        "s_point_earn": "คะแนนที่ได้วันนี้",
+        "s_point_balance": "คะแนนสะสม",
+        "s_point_expired": "คะแนนวันหมดอายุ",
+        "alert_titel": "ออกใบเสร็จทางอีเมล",
+        "lbl_herder": "อีเมลของคุณ",
+        "btn_alert_cancel": "ยกเลิก",
+        "btn_alert_Allow": "ส่งใบเสร็จ",
+        "mail_empty": "กรุณากรอกที่อยู่อีเมลของท่าน",
+        "mail_success": "ส่งอีเมลสำเร็จ",
+        "mail_fail": "ส่งอีเมลไม่สำเร็จ กรุณาตรวจสอบข้อมูลและลองใหม่อีกครั้ง"
+      }
+    }
+  }
+}

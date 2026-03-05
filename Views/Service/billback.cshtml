@@ -1,0 +1,128 @@
+﻿﻿﻿@model dynamic
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta name="google" content="notranslate">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @*<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">*@
+    <link rel="manifest" href="~/js/manifest.json">
+
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/receipt")
+<title>Reprint receipt</title>
+</head>
+<body>
+    <div class="container text-center">
+        <div class="bg-white p-5 rounded shadow-sm">
+
+            <div class="row">
+                <div id="_receipt" class="receipt">
+
+                    @{
+                        if (Model == null)
+                        {
+
+
+
+
+                        }
+                        else
+                        {
+
+                            <img class="center" src="@Model.Path_logo" width="200" />
+                            foreach (var item in Model)
+                            {
+                                if (item.l != "" & item.r != "" & item.c != "")
+                                {
+                                    <div class="row">
+                                        <div class="col-1 left">@item.l</div> <div class="col left">@item.c</div><div class="col-4 right">@item.r</div>
+                                    </div>
+
+                                }
+                                else if (item.l != "" & item.r == "")
+                                {
+                                    <div class="row">
+                                        <div class="col left">@item.l</div>
+                                    </div>
+
+                                }
+                                else if (item.l != "" & item.r != "" & item.c == "")
+                                {
+                                    <div class="row">
+                                        <div class="col left">@item.l</div><div class="col-4 right">@item.r</div>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    if (@item.c == "line")
+                                    {
+                                        <div class="line"></div>
+                                    }
+                                    else
+                                    {
+                                        <div class="row">
+                                            <div class="col center">@item.c</div>
+                                        </div>
+
+                                    }
+
+
+                                }
+
+
+                            }
+
+                        }
+                        <div class="left" id="s_member_type"></div><div class="right">@Model.crm_type_name</div>
+                        <div class="left" id="s_member_code"></div><div class="right">@Model.member_code</div>
+                        <div class="left" id="s_customer_info"></div><div class="right">@Model.crm_customer_info</div>
+                        <div class="left" id="s_point_earn"></div><div class="right">@Model.crm_point_earn</div>
+                        <div class="left" id="s_point_balance"></div><div class="right">@Model.crm_point_balance</div>
+                        <div class="left" id="s_point_expired"></div><div class="right">@Model.crm_expired_at</div><div class="line"></div>
+                        if (@Model.qr_Survey != "")
+                        {
+                            <img class="center" src="@Model.qr_Survey" width="100" />
+                            <div class="center">สแกนตอบแบบสอบถามความพึงพอใจ รับ 5 คะแนนฟรีทันที!</div>
+                        }
+                        <div class="line"></div>
+                        <div class="center" id="s_etax"></div>
+                        <img class="center" src="@Model.qr_Etax_url" width="100" />
+                        <div class="center">@Model.bottom_text</div>
+                    }
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <script>
+            alert('@ViewBag.ErrorMessage');
+        </script>
+    }
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/html2canvas")
+    @Scripts.Render("~/bundles/jspdf")
+
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>*@
+    @*<script src="~/js/billsuccess.js"></script>*@
+    <script type="text/javascript">
+        var script = document.createElement('script');
+        script.onload = function () {
+        };
+        script.src = window.location.origin + '/js/billsuccess.js?r=' + Math.random();
+        document.head.appendChild(script);
+    </script>
+    @Scripts.Render("~/translate")
+</body>
+
+
+</html>
+
+

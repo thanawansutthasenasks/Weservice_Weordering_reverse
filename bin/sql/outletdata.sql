@@ -1,0 +1,10 @@
+SELECT [Outletcode]
+      ,[Outletname]    
+      ,[lconn]
+      ,outlet_taxid as[tax_id]
+      ,[brandname]
+      ,[franchisestatus]
+      ,[deliverystatus]
+      ,[vat_type]
+      ,[OutletPrimaryCode]
+  FROM [T_Outlet] where Outletcode ='{Outletcode}'

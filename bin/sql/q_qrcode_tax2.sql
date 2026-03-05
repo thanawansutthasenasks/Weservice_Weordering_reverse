@@ -1,0 +1,2 @@
+SELECT        'https://e-tax.sukishi.co.th/full-tax-invoice/request?abbno=' + SCInvoice + '&amount=' +  REPLACE( CONVERT(DECIMAL(10,2),bill_charge) ,'.','') + '&abbdate={programdate_number}&taxid={sys_outlet_taxseq}' AS qrcode
+FROM            T_ServiceCustomer  where scinvoice='{select_invoice}'

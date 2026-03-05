@@ -1,0 +1,1 @@
+select * from smartTAX_Header_View_MaiMeVAT{ISDB} where [doc_no] in ('{documentno}') and [SCstatus] = 2

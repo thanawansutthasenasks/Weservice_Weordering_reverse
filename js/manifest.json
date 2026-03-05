@@ -1,0 +1,40 @@
+{
+  "name": "Weorder",
+  "short_name": "Weorder",
+  "icons": [
+    {
+      "src": "https://catalog.sukishigroup.com/catalog/manage/images/0-08.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "https://catalog.sukishigroup.com/catalog/manage/images/0-08.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "https://catalog.sukishigroup.com/catalog/manage/images/0-08.png",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
+    {
+      "src": "https://catalog.sukishigroup.com/catalog/manage/images/0-08.pngg",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://catalog.sukishigroup.com/catalog/manage/images/0-08.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "https://catalog.sukishigroup.com/catalog/manage/images/0-08.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "lang": "en-US",
+  "display": "standalone",
+  "background_color": "#3B3B3B",
+  "theme_color": "#3B3B3B"
+}

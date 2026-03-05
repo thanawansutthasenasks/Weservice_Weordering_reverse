@@ -1,0 +1,11 @@
+{
+  
+    "Linelogin": {
+      "URL_authorization": "https://access.line.me/oauth2/v2.1/authorize",
+      "URL_Token": "https://api.line.me/oauth2/v2.1/token",
+      "ClientSecret": "",
+      "ClientId": "1657121957",
+      "redirectUri": "https://localhost:44375"
+    }
+    
+}

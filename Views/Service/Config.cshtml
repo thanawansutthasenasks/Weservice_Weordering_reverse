@@ -1,0 +1,100 @@
+﻿﻿﻿@model dynamic
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<div class="container mt-5 mb-5">
+    <h1 class="mb-4">ตั้งค่าระบบ (System Configuration)</h1>
+    @if (Model == null)
+    {
+
+
+
+
+    }
+    else
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-key-fill"></i> การตั้งค่า API (API Keys)
+                </h5>
+            </div>
+            <div class="card-body">
+
+                <div class="row mb-3 align-items-center">
+                    <label class="col-md-3 col-form-label">Line Login</label>
+                    @{
+
+                        foreach (var item in Model.LineConfigs)
+                        {
+                            <div class="col-md-9">
+                                <div class="form-text">ClientId</div>
+                                <input type="text" class="form-control" disabled placeholder="ใส่คีย์ API ของคุณที่นี่" value="@item.ClientId">
+
+                            </div>
+                            <label class="col-md-3 col-form-label"></label>
+                            <div class="col-md-9">
+                                <div class="form-text">ClientSecret</div>
+                                <input type="text" class="form-control" disabled placeholder="ใส่คีย์ API ของคุณที่นี่" value="@item.ClientSecret">
+
+                            </div>
+                        }
+                    }
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-key-fill"></i> การตั้งค่าทั่วไป (General Settings)
+                </h5>
+            </div>
+            <div class="card-body">
+
+                @*<div class="row mb-3 align-items-center">
+                    <label class="col-md-3 col-form-label">Line Login</label>
+                  
+
+
+
+                </div>*@
+
+            </div>
+
+        </div>
+        <div class="text-end">
+            <button class="btn btn-primary btn-lg">
+                <i class="bi bi-arrow-counterclockwise"></i> Edit
+            </button>
+            <button class="btn btn-outline-success btn-lg">
+
+                <i class="bi bi-save"></i> Save
+            </button>
+        </div>
+
+
+
+
+
+
+    }
+</div>
+
+
+
+
+
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <script>
+
+         alert('@ViewBag.ErrorMessage');
+    </script>
+}

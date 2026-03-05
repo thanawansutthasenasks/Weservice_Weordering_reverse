@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google" content="notranslate">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="~/js/manifest.json">
+
+    <title>Login</title>
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/indexlogin")
+</head>
+<body class="d-flex justify-content-center align-items-center min-vh-100" id="body">
+
+    <div class=" shadow-lg p-4 wrap-login100 ">
+        <div class="d-flex justify-content-end mb-3">
+
+            <select class="form-select form-select-sm w-auto login-language" id="translater" onchange=" translater(this.value)" aria-label="Default select example">
+                <option value="TH">TH</option>
+                <option value="EN">EN</option>
+
+            </select>
+
+        </div>
+        <span class="login100-form-logo">
+            <img id="logo_brand" width="180">
+
+        </span>
+        <div>
+            <h2 class="text-center mb-4 text-login" id="H_brand">Welcome</h2>
+        </div>
+
+        <!-- Login with LINE
+    <a class="btn btn-success w-100 mb-3 d-flex align-items-center justify-content-center gap-2 lineloginbtn" href="@Url.Action("LineLogin", "Login")">
+        <img src="~/images/icons/LINE_Brand_icon.png" alt="LINE" width="24" />
+        Login with LINE
+    </a>
+
+
+    <div class="d-flex align-items-center  my-3 text-login" >
+        <hr class="flex-grow-1" />
+        <span class="mx-2 ">or</span>
+        <hr class="flex-grow-1" />
+    </div>
+
+        -->
+        <!-- Continue as Guest -->
+        <button id="btn_ContinueasGuest" class="btn btn-outline-secondary w-100 loginbtn"
+                onclick="continueAsGuest()">
+            Continue as Guest
+        </button>
+    </div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+  
+    <script type="text/javascript">
+        var script = document.createElement('script');
+        script.onload = function () {
+        };
+        script.src = window.location.origin + '/js/index.js?r=' + Math.random();
+        document.head.appendChild(script);
+    </script>
+    @Scripts.Render("~/translate")
+</body>
+</html>

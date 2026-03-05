@@ -1,0 +1,1 @@
+select  sum(line_item_quantity) as sub_total_qty from smartTAX_Detail_View{ISDB} where scinvoice = '{documentno}' 

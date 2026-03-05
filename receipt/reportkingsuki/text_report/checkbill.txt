@@ -1,0 +1,35 @@
+{sys_company_name} ;;;|
+{sys_outlet_name};;;|
+Branch: {sys_branch_code};;;|
+TAX INVOICE(ABB)/RECEIPT ;;;|
+TAX ID : {sys_outlet_taxid} ;;;|
+POS ID : {config_pos_id} ;;;|
+Date : {scprogramdate_display};;;|
+Table : {tablecode};;;|
+Ref. No : {sccode};;;|
+Receipt No : {invoice};;;|
+;line;;|
+@@q_print_checkbill@@|
+Sub total qty {sum_qty} ;;{vsum_price};|
+Service Charge {pserv}% ;;{vsum_service};|
+Total ;;{vsum_total_charge};|
+Less Disc {pdisc}%;;{vcal_disc};zero2hide.2|
+Disc Amount;;{vbdisc};zero2hide.2|
+Total Discount ;;{vsum_discount_no_voucher};zero2hide.2|
+Disc voucher Amount ;;{vdisc_voucher};zero2hide.2|
+;line;;|
+Credit Charge ;;{vpay_charge_amount};|
+Before Vat ;;{vpay_before_vat};|
+Vat   {pvat}% ;;{vpay_vat};|
+Amount Net ;;{vpay_charge_no_round};|
+Rounding ;;{vpay_round};|
+Total ;;{vpay_charge};|
+;line;;|
+@@q_print_payment@@|
+Subtotal  ;;{vpay_charge};|
+Change   ;;{cash_return};|
+;                -Thank You- ;;x;|
+;                {config_vat_text}  ;;x;|
+;  {this_datetime_display} ,{login_info}   ;;|
+;line;;|
+
